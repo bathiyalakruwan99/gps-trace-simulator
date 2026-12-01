@@ -2,7 +2,6 @@
 
 from datetime import datetime, timedelta
 from math import cos, degrees, hypot, inf, nextafter, radians, remainder
-from random import Random
 from typing import TypedDict
 
 from .config import Config, ConfigError, Scenario, Vehicle, parse_start_time, select
@@ -64,8 +63,6 @@ def _generate_vehicle(config: Config, scenario: Scenario, vehicle: Vehicle) -> l
     if step_distance == 0:
         raise ConfigError("speed_kmh and interval_s give a step distance too small to represent")
 
-    # Jitter defaults to zero. Reserve a local generator without drawing from it.
-    _rng = Random(config["seed"])
     points: list[Point] = []
 
     def append(timestamp: datetime, lat: float, lon: float) -> None:

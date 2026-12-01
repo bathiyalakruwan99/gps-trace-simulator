@@ -4,7 +4,7 @@ A command-line tool that generates deterministic GPS traces from waypoint scenar
 
 ## Why
 
-Code that consumes GPS data needs test input with known ground truth. Recorded device logs are irregular and hard to reason about; this tool produces traces from a small JSON config where every sample time, position and geofence event can be predicted and checked in tests. The same config and seed always produce byte-identical output files, so diffs in reviews and regression tests are meaningful.
+Code that consumes GPS data needs test input with known ground truth. Recorded device logs are irregular and hard to reason about; this tool produces traces from a small JSON config where every sample time, position and geofence event can be predicted and checked in tests. No randomness is used: the same config always produces byte-identical output files, so diffs in reviews and regression tests are meaningful. The config's `seed` is only recorded in the output for traceability; it does not change any sample.
 
 ## What it does
 
