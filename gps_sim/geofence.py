@@ -59,8 +59,10 @@ def _closest_approach(a: Point, b: Point, center: list[float]) -> float:
     length_squared = dx * dx + dy * dy
     if length_squared == 0:
         return hypot(x, y)
-    fraction = max(0.0, min(1.0, -(x * dx + y * dy) / length_squared))
-    return hypot(x + fraction * dx, y + fraction * dy)
+    dot_product = x * dx + y * dy
+    unclamped_fraction = -dot_product / length_squared
+    clamped_fraction = max(0.0, min(1.0, unclamped_fraction))
+    return hypot(x + clamped_fraction * dx, y + clamped_fraction * dy)
 
 
 def detect_events(points: Sequence[Point], fences: Sequence[Fence]) -> list[Event]:

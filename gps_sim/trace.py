@@ -37,13 +37,15 @@ def _shifted_midpoint(a: list[float], b: list[float], offset_m: float) -> tuple[
     delta_lon = remainder(b[1] - a[1], 360)
     lon = a[1] + delta_lon / 2
     lon_scale = EARTH_RADIUS_M * cos(radians(lat))
-    dx = radians(delta_lon) * lon_scale
-    dy = radians(b[0] - a[0]) * EARTH_RADIUS_M
-    length = hypot(dx, dy)
+    east = radians(delta_lon) * lon_scale
+    north = radians(b[0] - a[0]) * EARTH_RADIUS_M
+    length = hypot(east, north)
     if length == 0 or abs(lat) == 90:
         raise ConfigError("Cannot deviate a zero-length leg")
-    lat += degrees(offset_m * (dx / length) / EARTH_RADIUS_M)
-    lon += degrees(offset_m * (-dy / length) / lon_scale)
+    left_north = east / length
+    lat += degrees(offset_m * left_north / EARTH_RADIUS_M)
+    left_east = -north / length
+    lon += degrees(offset_m * left_east / lon_scale)
     if not -90 <= lat <= 90 or not -inf < lon < inf:
         raise ConfigError("Deviation midpoint is outside the supported coordinate range")
     return lat, remainder(lon, 360)
@@ -103,11 +105,12 @@ def _generate_vehicle(config: Config, scenario: Scenario, vehicle: Vehicle) -> l
         if not duration:
             return
         departure = elapsed + duration
-        # Check that the entire dwell fits before emitting any of its samples.
-        start_time + timedelta(seconds=departure)
-        last_step = nextafter(duration, inf)
+        # Raise OverflowError before emitting any dwell samples if departure is out of range.
+        _ = start_time + timedelta(seconds=departure)
+        # Allow a step that rounds to one representable float above the duration.
+        dwell_limit_seconds = nextafter(duration, inf)
         step = 1
-        while step * interval <= last_step:
+        while step * interval <= dwell_limit_seconds:
             sample_elapsed = elapsed + min(step * interval, duration)
             append(start_time + timedelta(seconds=sample_elapsed), *position)
             step += 1
