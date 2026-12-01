@@ -83,6 +83,8 @@ Faults inject realistic data defects after generation and never appear in normal
 
 `pytest` runs 57 tests, all passing as of 2026-12-01. They cover geometry, trace generation, geofence rules, fault modes, config validation and the CLI, including byte-identical output across repeated runs.
 
+CI: `.github/workflows/tests.yml` runs the tests and a byte-identical output check on Python 3.11 and 3.14 (not run yet — no remote).
+
 ## Limitations
 
 - No map display; output is JSON and CSV only.
