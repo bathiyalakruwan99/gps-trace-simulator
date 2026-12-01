@@ -22,9 +22,21 @@ class Vehicle(TypedDict):
     interval_s: float
 
 
+class DwellWaypoint(TypedDict):
+    at: str
+    dwell_s: float
+
+
+class Deviation(TypedDict):
+    leg: int
+    offset_m: float
+
+
 class Scenario(TypedDict):
     id: str
-    waypoints: list[str]
+    waypoints: list[str | DwellWaypoint]
+    vehicles: NotRequired[list[str]]
+    deviation: NotRequired[Deviation]
 
 
 class Fence(TypedDict):
@@ -118,19 +130,48 @@ def validate(data: object) -> Config:
                 _validate_coordinates(fence.get("center"), f"{label} center")
                 _validate_positive(fence.get("radius_m"), f"{label} radius_m")
 
-    for vehicle in _entries(data.get("vehicles"), "vehicle"):
+    vehicles = _entries(data.get("vehicles"), "vehicle")
+    vehicle_ids = {vehicle["id"] for vehicle in vehicles}
+    for vehicle in vehicles:
         for field in ("speed_kmh", "interval_s"):
             value = vehicle.get(field)
             if not _finite_number(value) or cast(float, value) <= 0:
                 raise ConfigError(f"Vehicle {vehicle['id']!r} {field} must be positive")
 
     for scenario in _entries(data.get("scenarios"), "scenario"):
+        label = f"Scenario {scenario['id']!r}"
         waypoints = scenario.get("waypoints")
         if not isinstance(waypoints, list) or len(waypoints) < 2:
-            raise ConfigError(f"Scenario {scenario['id']!r} needs at least 2 waypoints")
-        for name in waypoints:
+            raise ConfigError(f"{label} needs at least 2 waypoints")
+        for waypoint in waypoints:
+            name = waypoint
+            if isinstance(waypoint, dict):
+                name = waypoint.get("at")
+                dwell = waypoint.get("dwell_s")
+                if not _finite_number(dwell) or dwell < 0:
+                    raise ConfigError(f"{label} dwell_s must be nonnegative and finite")
             if not isinstance(name, str) or name not in locations:
-                raise ConfigError(f"Scenario {scenario['id']!r}: unknown waypoint {name!r}")
+                raise ConfigError(f"{label}: unknown waypoint {name!r}")
+        if "vehicles" in scenario:
+            selected = scenario["vehicles"]
+            if not isinstance(selected, list) or not selected:
+                raise ConfigError(f"{label} vehicles must be a nonempty list")
+            seen = set()
+            for vehicle_id in selected:
+                if not isinstance(vehicle_id, str) or vehicle_id not in vehicle_ids:
+                    raise ConfigError(f"{label}: unknown vehicle {vehicle_id!r}")
+                if vehicle_id in seen:
+                    raise ConfigError(f"{label}: duplicate vehicle {vehicle_id!r}")
+                seen.add(vehicle_id)
+        if "deviation" in scenario:
+            deviation = scenario["deviation"]
+            if not isinstance(deviation, dict):
+                raise ConfigError(f"{label} deviation must be an object")
+            leg = deviation.get("leg")
+            if type(leg) is not int or not 0 <= leg < len(waypoints) - 1:
+                raise ConfigError(f"{label} deviation leg must be a valid zero-based leg index")
+            if not _finite_number(deviation.get("offset_m")):
+                raise ConfigError(f"{label} deviation offset_m must be finite")
     return cast(Config, data)
 
 

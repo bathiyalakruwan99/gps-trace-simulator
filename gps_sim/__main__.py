@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .config import ConfigError, load
 from .export import write_exports
+from .faults import MODES, apply_faults
 from .trace import generate
 
 
@@ -16,12 +17,16 @@ def main(argv: list[str] | None = None) -> int:
     command.add_argument("config", type=Path)
     command.add_argument("--scenario", required=True)
     command.add_argument("--vehicle")
+    command.add_argument("--fault", action="append", choices=MODES, default=[],
+                         help="Apply a fault after generation, in flag order (repeatable)")
     command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         config = load(args.config)
         points = generate(config, args.scenario, args.vehicle)
-        write_exports(args.out, config, args.scenario, points)
+        if args.fault:
+            points = apply_faults(points, args.fault)
+        write_exports(args.out, config, args.scenario, points, faults=args.fault)
     except (ConfigError, OSError) as error:
         print(f"gps_sim: {error}", file=sys.stderr)
         return 2
