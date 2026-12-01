@@ -1,4 +1,9 @@
-"""Read and validate simulator configuration."""
+"""Read and validate simulator configuration.
+
+Geofence centres use [lat, lon] within the same bounds as locations. Shared
+and explicit radii must be positive finite numbers. An explicit fence list
+requires unique, nonempty IDs and may be empty to disable all fences.
+"""
 
 import json
 from datetime import UTC, datetime
@@ -22,6 +27,12 @@ class Scenario(TypedDict):
     waypoints: list[str]
 
 
+class Fence(TypedDict):
+    id: str
+    center: list[float]
+    radius_m: float
+
+
 class Config(TypedDict):
     seed: int
     start_time: str
@@ -29,6 +40,7 @@ class Config(TypedDict):
     vehicles: list[Vehicle]
     scenarios: list[Scenario]
     geofence_radius_m: NotRequired[float]
+    geofences: NotRequired[list[Fence]]
     jitter_m: NotRequired[float]
 
 
@@ -50,6 +62,21 @@ def _finite_number(value: object) -> bool:
         return isfinite(value)
     except OverflowError:
         return False
+
+
+def _validate_coordinates(coordinates: object, label: str) -> None:
+    if not isinstance(coordinates, list) or len(coordinates) != 2:
+        raise ConfigError(f"{label} must be a [lat, lon] pair")
+    lat, lon = coordinates
+    if not _finite_number(lat) or not -90 <= lat <= 90:
+        raise ConfigError(f"{label} lat must be in [-90, 90]")
+    if not _finite_number(lon) or not -180 <= lon <= 180:
+        raise ConfigError(f"{label} lon must be in [-180, 180]")
+
+
+def _validate_positive(value: object, label: str) -> None:
+    if not _finite_number(value) or cast(float, value) <= 0:
+        raise ConfigError(f"{label} must be positive and finite")
 
 
 def _entries(value: object, kind: str) -> list[dict[str, object]]:
@@ -77,13 +104,19 @@ def validate(data: object) -> Config:
     if not isinstance(locations, dict):
         raise ConfigError("locations must be an object of [lat, lon] pairs")
     for name, coordinates in locations.items():
-        if not isinstance(coordinates, list) or len(coordinates) != 2:
-            raise ConfigError(f"Location {name!r} must be a [lat, lon] pair")
-        lat, lon = coordinates
-        if not _finite_number(lat) or not -90 <= lat <= 90:
-            raise ConfigError(f"Location {name!r} lat must be in [-90, 90]")
-        if not _finite_number(lon) or not -180 <= lon <= 180:
-            raise ConfigError(f"Location {name!r} lon must be in [-180, 180]")
+        _validate_coordinates(coordinates, f"Location {name!r}")
+
+    if "geofence_radius_m" in data:
+        _validate_positive(data["geofence_radius_m"], "geofence_radius_m")
+    if "geofences" in data:
+        fences = data["geofences"]
+        if not isinstance(fences, list):
+            raise ConfigError("geofences must be a list")
+        if fences:
+            for fence in _entries(fences, "geofence"):
+                label = f"Geofence {fence['id']!r}"
+                _validate_coordinates(fence.get("center"), f"{label} center")
+                _validate_positive(fence.get("radius_m"), f"{label} radius_m")
 
     for vehicle in _entries(data.get("vehicles"), "vehicle"):
         for field in ("speed_kmh", "interval_s"):

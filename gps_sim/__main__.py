@@ -12,7 +12,7 @@ from .trace import generate
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="gps_sim", description="Generate GPS traces")
     commands = parser.add_subparsers(dest="command", required=True)
-    command = commands.add_parser("generate", help="Write a scenario's JSON and CSV traces")
+    command = commands.add_parser("generate", help="Write JSON and CSV traces and a geofence event log")
     command.add_argument("config", type=Path)
     command.add_argument("--scenario", required=True)
     command.add_argument("--vehicle")
