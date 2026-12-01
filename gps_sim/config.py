@@ -1,0 +1,121 @@
+"""Read and validate simulator configuration."""
+
+import json
+from datetime import UTC, datetime
+from math import isfinite
+from pathlib import Path
+from typing import NotRequired, TypedDict, TypeVar, cast
+
+
+class ConfigError(ValueError):
+    """The configuration or a requested ID is invalid."""
+
+
+class Vehicle(TypedDict):
+    id: str
+    speed_kmh: float
+    interval_s: float
+
+
+class Scenario(TypedDict):
+    id: str
+    waypoints: list[str]
+
+
+class Config(TypedDict):
+    seed: int
+    start_time: str
+    locations: dict[str, list[float]]
+    vehicles: list[Vehicle]
+    scenarios: list[Scenario]
+    geofence_radius_m: NotRequired[float]
+    jitter_m: NotRequired[float]
+
+
+def parse_start_time(value: object) -> datetime:
+    if isinstance(value, str):
+        try:
+            timestamp = datetime.fromisoformat(value)
+            if timestamp.tzinfo is not None:
+                return timestamp.astimezone(UTC)
+        except (ValueError, OverflowError):
+            pass
+    raise ConfigError("start_time must be an ISO 8601 timestamp with a time zone")
+
+
+def _finite_number(value: object) -> bool:
+    if type(value) not in (int, float):
+        return False
+    try:
+        return isfinite(value)
+    except OverflowError:
+        return False
+
+
+def _entries(value: object, kind: str) -> list[dict[str, object]]:
+    if not isinstance(value, list) or not value:
+        raise ConfigError(f"Expected at least one {kind}")
+    ids = set()
+    for entry in value:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            raise ConfigError(f"Each {kind} must have a string id")
+        entry_id = entry["id"]
+        if not entry_id or entry_id in ids:
+            raise ConfigError(f"Invalid or duplicate {kind} id {entry_id!r}")
+        ids.add(entry_id)
+    return value
+
+
+def validate(data: object) -> Config:
+    """Validate the decoded config and preserve its contents for hashing."""
+    if not isinstance(data, dict):
+        raise ConfigError("Configuration must be a JSON object")
+    if type(data.get("seed")) is not int:
+        raise ConfigError("seed must be an integer")
+    parse_start_time(data.get("start_time"))
+    locations = data.get("locations")
+    if not isinstance(locations, dict):
+        raise ConfigError("locations must be an object of [lat, lon] pairs")
+    for name, coordinates in locations.items():
+        if not isinstance(coordinates, list) or len(coordinates) != 2:
+            raise ConfigError(f"Location {name!r} must be a [lat, lon] pair")
+        lat, lon = coordinates
+        if not _finite_number(lat) or not -90 <= lat <= 90:
+            raise ConfigError(f"Location {name!r} lat must be in [-90, 90]")
+        if not _finite_number(lon) or not -180 <= lon <= 180:
+            raise ConfigError(f"Location {name!r} lon must be in [-180, 180]")
+
+    for vehicle in _entries(data.get("vehicles"), "vehicle"):
+        for field in ("speed_kmh", "interval_s"):
+            value = vehicle.get(field)
+            if not _finite_number(value) or cast(float, value) <= 0:
+                raise ConfigError(f"Vehicle {vehicle['id']!r} {field} must be positive")
+
+    for scenario in _entries(data.get("scenarios"), "scenario"):
+        waypoints = scenario.get("waypoints")
+        if not isinstance(waypoints, list) or len(waypoints) < 2:
+            raise ConfigError(f"Scenario {scenario['id']!r} needs at least 2 waypoints")
+        for name in waypoints:
+            if not isinstance(name, str) or name not in locations:
+                raise ConfigError(f"Scenario {scenario['id']!r}: unknown waypoint {name!r}")
+    return cast(Config, data)
+
+
+def load(path: str | Path) -> Config:
+    """Load a JSON config from disk."""
+    try:
+        with Path(path).open(encoding="utf-8") as source:
+            data = json.load(source)
+    except ValueError as error:
+        raise ConfigError(f"Invalid JSON in {path}: {error}") from error
+    return validate(data)
+
+
+Entry = TypeVar("Entry", Vehicle, Scenario)
+
+
+def select(entries: list[Entry], entry_id: str, kind: str) -> Entry:
+    for entry in entries:
+        if entry["id"] == entry_id:
+            return entry
+    raise ConfigError(f"Unknown {kind} {entry_id!r}")
