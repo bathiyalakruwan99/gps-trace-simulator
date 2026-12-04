@@ -1,0 +1,4 @@
+{
+  "exit_code": 2,
+  "stderr": "gps_sim: Invalid JSON in parity\\configs\\invalid-json.json: Expecting property name enclosed in double quotes: line 1 column 13 (char 12)\n"
+}

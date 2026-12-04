@@ -1,0 +1,25 @@
+{
+  "name": "gps-sim",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "bin": { "gps-sim": "bin/gps-sim.mjs" },
+  "scripts": {
+    "sim": "node bin/gps-sim.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "receiver": "node mock-receiver/server.mjs",
+    "test:receiver": "node --test mock-receiver/",
+    "web:install": "npm --prefix web ci",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "check": "npm run typecheck && npm test && npm run test:receiver && npm run web:build"
+  },
+  "engines": { "node": ">=24" },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}

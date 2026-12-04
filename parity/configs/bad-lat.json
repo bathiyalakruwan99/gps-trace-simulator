@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "start_time": "2026-01-01T00:00:00Z",
+  "geofence_radius_m": 100,
+  "locations": {"A": [95, 0], "B": [0, 0.01], "C": [0.01, 0.01], "D": [0.01, 0.02]},
+  "vehicles": [
+    {"id": "VAN-1", "speed_kmh": 30, "interval_s": 5},
+    {"id": "VAN-2", "speed_kmh": 45, "interval_s": 5}
+  ],
+  "scenarios": [
+    {"id": "normal", "waypoints": ["A", "B", "C", "D"]},
+    {"id": "skipped", "waypoints": ["A", "C", "D"]},
+    {"id": "repeated", "waypoints": ["A", "B", "C", "B", "D"]},
+    {"id": "out-of-order", "waypoints": ["A", "C", "B", "D"]},
+    {"id": "return", "waypoints": ["A", "B", "C", "A"]},
+    {"id": "stationary", "waypoints": ["A", {"at": "B", "dwell_s": 30}, "C"]},
+    {"id": "deviation", "waypoints": ["A", "B"], "deviation": {"leg": 0, "offset_m": 300}},
+    {"id": "two-vans", "waypoints": ["A", "B", "C"], "vehicles": ["VAN-1", "VAN-2"]}
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "config_hash": "577baca66ec9dd3a1d8ad70623ef0d6e3b28be360bd6e734e895d82e18154748",
+  "points": [
+    {
+      "lat": 0,
+      "lon": 0,
+      "seq": 0,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.000265,
+      "lon": 0.000265,
+      "seq": 1,
+      "timestamp": "2026-01-01T00:00:05Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00053,
+      "lon": 0.00053,
+      "seq": 2,
+      "timestamp": "2026-01-01T00:00:10Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.000795,
+      "lon": 0.000795,
+      "seq": 3,
+      "timestamp": "2026-01-01T00:00:15Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00106,
+      "lon": 0.00106,
+      "seq": 4,
+      "timestamp": "2026-01-01T00:00:20Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001325,
+      "lon": 0.001325,
+      "seq": 5,
+      "timestamp": "2026-01-01T00:00:25Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00159,
+      "lon": 0.00159,
+      "seq": 6,
+      "timestamp": "2026-01-01T00:00:30Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001855,
+      "lon": 0.001855,
+      "seq": 7,
+      "timestamp": "2026-01-01T00:00:35Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00212,
+      "lon": 0.00212,
+      "seq": 8,
+      "timestamp": "2026-01-01T00:00:40Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.002385,
+      "lon": 0.002385,
+      "seq": 9,
+      "timestamp": "2026-01-01T00:00:45Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00265,
+      "lon": 0.00265,
+      "seq": 10,
+      "timestamp": "2026-01-01T00:00:50Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.002915,
+      "lon": 0.002915,
+      "seq": 11,
+      "timestamp": "2026-01-01T00:00:55Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00318,
+      "lon": 0.00318,
+      "seq": 12,
+      "timestamp": "2026-01-01T00:01:00Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.003445,
+      "lon": 0.003445,
+      "seq": 13,
+      "timestamp": "2026-01-01T00:01:05Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00371,
+      "lon": 0.00371,
+      "seq": 14,
+      "timestamp": "2026-01-01T00:01:10Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.003974,
+      "lon": 0.003974,
+      "seq": 15,
+      "timestamp": "2026-01-01T00:01:15Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004239,
+      "lon": 0.004239,
+      "seq": 16,
+      "timestamp": "2026-01-01T00:01:20Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004504,
+      "lon": 0.004504,
+      "seq": 17,
+      "timestamp": "2026-01-01T00:01:25Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004769,
+      "lon": 0.004769,
+      "seq": 18,
+      "timestamp": "2026-01-01T00:01:30Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005034,
+      "lon": 0.005034,
+      "seq": 19,
+      "timestamp": "2026-01-01T00:01:35Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005299,
+      "lon": 0.005299,
+      "seq": 20,
+      "timestamp": "2026-01-01T00:01:40Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005564,
+      "lon": 0.005564,
+      "seq": 21,
+      "timestamp": "2026-01-01T00:01:45Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005829,
+      "lon": 0.005829,
+      "seq": 22,
+      "timestamp": "2026-01-01T00:01:50Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006094,
+      "lon": 0.006094,
+      "seq": 23,
+      "timestamp": "2026-01-01T00:01:55Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006359,
+      "lon": 0.006359,
+      "seq": 24,
+      "timestamp": "2026-01-01T00:02:00Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006624,
+      "lon": 0.006624,
+      "seq": 25,
+      "timestamp": "2026-01-01T00:02:05Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006889,
+      "lon": 0.006889,
+      "seq": 26,
+      "timestamp": "2026-01-01T00:02:10Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007154,
+      "lon": 0.007154,
+      "seq": 27,
+      "timestamp": "2026-01-01T00:02:15Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007419,
+      "lon": 0.007419,
+      "seq": 28,
+      "timestamp": "2026-01-01T00:02:20Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007684,
+      "lon": 0.007684,
+      "seq": 29,
+      "timestamp": "2026-01-01T00:02:25Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007949,
+      "lon": 0.007949,
+      "seq": 30,
+      "timestamp": "2026-01-01T00:02:30Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008214,
+      "lon": 0.008214,
+      "seq": 31,
+      "timestamp": "2026-01-01T00:02:35Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008479,
+      "lon": 0.008479,
+      "seq": 32,
+      "timestamp": "2026-01-01T00:02:40Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008744,
+      "lon": 0.008744,
+      "seq": 33,
+      "timestamp": "2026-01-01T00:02:45Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009009,
+      "lon": 0.009009,
+      "seq": 34,
+      "timestamp": "2026-01-01T00:02:50Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009274,
+      "lon": 0.009274,
+      "seq": 35,
+      "timestamp": "2026-01-01T00:02:55Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009539,
+      "lon": 0.009539,
+      "seq": 36,
+      "timestamp": "2026-01-01T00:03:00Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009804,
+      "lon": 0.009804,
+      "seq": 37,
+      "timestamp": "2026-01-01T00:03:05Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.01,
+      "lon": 0.01,
+      "seq": 38,
+      "timestamp": "2026-01-01T00:03:08.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009625,
+      "lon": 0.01,
+      "seq": 39,
+      "timestamp": "2026-01-01T00:03:13.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009251,
+      "lon": 0.01,
+      "seq": 40,
+      "timestamp": "2026-01-01T00:03:18.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008876,
+      "lon": 0.01,
+      "seq": 41,
+      "timestamp": "2026-01-01T00:03:23.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008501,
+      "lon": 0.01,
+      "seq": 42,
+      "timestamp": "2026-01-01T00:03:28.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008126,
+      "lon": 0.01,
+      "seq": 43,
+      "timestamp": "2026-01-01T00:03:33.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007752,
+      "lon": 0.01,
+      "seq": 44,
+      "timestamp": "2026-01-01T00:03:38.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007377,
+      "lon": 0.01,
+      "seq": 45,
+      "timestamp": "2026-01-01T00:03:43.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007002,
+      "lon": 0.01,
+      "seq": 46,
+      "timestamp": "2026-01-01T00:03:48.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006628,
+      "lon": 0.01,
+      "seq": 47,
+      "timestamp": "2026-01-01T00:03:53.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006253,
+      "lon": 0.01,
+      "seq": 48,
+      "timestamp": "2026-01-01T00:03:58.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005878,
+      "lon": 0.01,
+      "seq": 49,
+      "timestamp": "2026-01-01T00:04:03.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005503,
+      "lon": 0.01,
+      "seq": 50,
+      "timestamp": "2026-01-01T00:04:08.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005129,
+      "lon": 0.01,
+      "seq": 51,
+      "timestamp": "2026-01-01T00:04:13.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004754,
+      "lon": 0.01,
+      "seq": 52,
+      "timestamp": "2026-01-01T00:04:18.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004379,
+      "lon": 0.01,
+      "seq": 53,
+      "timestamp": "2026-01-01T00:04:23.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004005,
+      "lon": 0.01,
+      "seq": 54,
+      "timestamp": "2026-01-01T00:04:28.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00363,
+      "lon": 0.01,
+      "seq": 55,
+      "timestamp": "2026-01-01T00:04:33.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.003255,
+      "lon": 0.01,
+      "seq": 56,
+      "timestamp": "2026-01-01T00:04:38.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00288,
+      "lon": 0.01,
+      "seq": 57,
+      "timestamp": "2026-01-01T00:04:43.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.002506,
+      "lon": 0.01,
+      "seq": 58,
+      "timestamp": "2026-01-01T00:04:48.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.002131,
+      "lon": 0.01,
+      "seq": 59,
+      "timestamp": "2026-01-01T00:04:53.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001756,
+      "lon": 0.01,
+      "seq": 60,
+      "timestamp": "2026-01-01T00:04:58.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001382,
+      "lon": 0.01,
+      "seq": 61,
+      "timestamp": "2026-01-01T00:05:03.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001007,
+      "lon": 0.01,
+      "seq": 62,
+      "timestamp": "2026-01-01T00:05:08.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.000632,
+      "lon": 0.01,
+      "seq": 63,
+      "timestamp": "2026-01-01T00:05:13.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.000257,
+      "lon": 0.01,
+      "seq": 64,
+      "timestamp": "2026-01-01T00:05:18.704Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0,
+      "lon": 0.01,
+      "seq": 65,
+      "timestamp": "2026-01-01T00:05:22.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.000265,
+      "lon": 0.010265,
+      "seq": 66,
+      "timestamp": "2026-01-01T00:05:27.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00053,
+      "lon": 0.01053,
+      "seq": 67,
+      "timestamp": "2026-01-01T00:05:32.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.000795,
+      "lon": 0.010795,
+      "seq": 68,
+      "timestamp": "2026-01-01T00:05:37.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00106,
+      "lon": 0.01106,
+      "seq": 69,
+      "timestamp": "2026-01-01T00:05:42.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001325,
+      "lon": 0.011325,
+      "seq": 70,
+      "timestamp": "2026-01-01T00:05:47.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00159,
+      "lon": 0.01159,
+      "seq": 71,
+      "timestamp": "2026-01-01T00:05:52.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.001855,
+      "lon": 0.011855,
+      "seq": 72,
+      "timestamp": "2026-01-01T00:05:57.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00212,
+      "lon": 0.01212,
+      "seq": 73,
+      "timestamp": "2026-01-01T00:06:02.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.002385,
+      "lon": 0.012385,
+      "seq": 74,
+      "timestamp": "2026-01-01T00:06:07.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00265,
+      "lon": 0.01265,
+      "seq": 75,
+      "timestamp": "2026-01-01T00:06:12.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.002915,
+      "lon": 0.012915,
+      "seq": 76,
+      "timestamp": "2026-01-01T00:06:17.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00318,
+      "lon": 0.01318,
+      "seq": 77,
+      "timestamp": "2026-01-01T00:06:22.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.003445,
+      "lon": 0.013445,
+      "seq": 78,
+      "timestamp": "2026-01-01T00:06:27.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.00371,
+      "lon": 0.01371,
+      "seq": 79,
+      "timestamp": "2026-01-01T00:06:32.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.003974,
+      "lon": 0.013974,
+      "seq": 80,
+      "timestamp": "2026-01-01T00:06:37.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004239,
+      "lon": 0.014239,
+      "seq": 81,
+      "timestamp": "2026-01-01T00:06:42.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004504,
+      "lon": 0.014504,
+      "seq": 82,
+      "timestamp": "2026-01-01T00:06:47.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.004769,
+      "lon": 0.014769,
+      "seq": 83,
+      "timestamp": "2026-01-01T00:06:52.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005034,
+      "lon": 0.015034,
+      "seq": 84,
+      "timestamp": "2026-01-01T00:06:57.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005299,
+      "lon": 0.015299,
+      "seq": 85,
+      "timestamp": "2026-01-01T00:07:02.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005564,
+      "lon": 0.015564,
+      "seq": 86,
+      "timestamp": "2026-01-01T00:07:07.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.005829,
+      "lon": 0.015829,
+      "seq": 87,
+      "timestamp": "2026-01-01T00:07:12.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006094,
+      "lon": 0.016094,
+      "seq": 88,
+      "timestamp": "2026-01-01T00:07:17.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006359,
+      "lon": 0.016359,
+      "seq": 89,
+      "timestamp": "2026-01-01T00:07:22.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006624,
+      "lon": 0.016624,
+      "seq": 90,
+      "timestamp": "2026-01-01T00:07:27.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.006889,
+      "lon": 0.016889,
+      "seq": 91,
+      "timestamp": "2026-01-01T00:07:32.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007154,
+      "lon": 0.017154,
+      "seq": 92,
+      "timestamp": "2026-01-01T00:07:37.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007419,
+      "lon": 0.017419,
+      "seq": 93,
+      "timestamp": "2026-01-01T00:07:42.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007684,
+      "lon": 0.017684,
+      "seq": 94,
+      "timestamp": "2026-01-01T00:07:47.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.007949,
+      "lon": 0.017949,
+      "seq": 95,
+      "timestamp": "2026-01-01T00:07:52.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008214,
+      "lon": 0.018214,
+      "seq": 96,
+      "timestamp": "2026-01-01T00:07:57.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008479,
+      "lon": 0.018479,
+      "seq": 97,
+      "timestamp": "2026-01-01T00:08:02.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.008744,
+      "lon": 0.018744,
+      "seq": 98,
+      "timestamp": "2026-01-01T00:08:07.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009009,
+      "lon": 0.019009,
+      "seq": 99,
+      "timestamp": "2026-01-01T00:08:12.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009274,
+      "lon": 0.019274,
+      "seq": 100,
+      "timestamp": "2026-01-01T00:08:17.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009539,
+      "lon": 0.019539,
+      "seq": 101,
+      "timestamp": "2026-01-01T00:08:22.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.009804,
+      "lon": 0.019804,
+      "seq": 102,
+      "timestamp": "2026-01-01T00:08:27.138Z",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "lat": 0.01,
+      "lon": 0.02,
+      "seq": 103,
+      "timestamp": "2026-01-01T00:08:30.842Z",
+      "vehicle_id": "VAN-1"
+    }
+  ],
+  "scenario": "out-of-order",
+  "seed": 42
+}

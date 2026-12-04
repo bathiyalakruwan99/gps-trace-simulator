@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GPS Path Visualizer</title>
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="tool-nav" aria-label="GPS tools">
+    <a href="/">Home</a>
+    <a href="/tools/live-manual-simulator/">Live Manual Simulator</a>
+    <a href="/tools/path-maker/">Path Maker</a>
+</nav>
+<h1>GPS Path Visualizer</h1>
+<main class="layout">
+    <aside class="sidebar">
+        <section>
+            <h2>Trace data</h2>
+            <label id="drop-zone" for="trace-file">Drop a JSON or CSV trace here</label>
+            <input id="trace-file" type="file" accept=".json,.csv,application/json,text/csv">
+            <label for="paste">Or paste trace data</label>
+            <textarea id="paste" rows="3"></textarea>
+            <div class="actions">
+                <button id="load-paste">Load pasted data</button>
+                <button id="sample">Load sample</button>
+            </div>
+            <output id="status" role="status">Ready to load a trace.</output>
+        </section>
+        <section id="route" hidden>
+            <h2>Route statistics</h2>
+            <pre id="stats"></pre>
+            <ul id="vehicles" aria-label="Vehicle colours"></ul>
+        </section>
+        <section id="navigation" hidden>
+            <h2>Path navigation</h2>
+            <pre id="position"></pre>
+            <div class="actions">
+                <button id="first">First</button><button id="prev">Previous</button>
+                <button id="next">Next</button><button id="last">Last</button>
+            </div>
+            <div class="actions">
+                <button id="play">Play</button><button id="stop" disabled>Stop</button><button id="reset">Reset</button>
+            </div>
+            <label for="rate">Playback speed <output id="rate-value">1×</output></label>
+            <input id="rate" type="range" min="0.1" max="5" step="0.1" value="1">
+            <label for="jump">Jump to point</label>
+            <div class="actions"><input id="jump" type="number" min="1" step="1"><button id="go">Go</button></div>
+        </section>
+        <section>
+            <h2>Map controls</h2>
+            <div class="actions">
+                <button id="fit" disabled>Fit all points</button>
+                <button id="toggle" disabled>Hide paths</button>
+                <button id="clear">Clear</button>
+            </div>
+        </section>
+        <section>
+            <h2>Debug log</h2>
+            <pre id="debug" class="debug"></pre>
+        </section>
+    </aside>
+    <div id="map" aria-label="GPS trace map"></div>
+</main>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script src="visualizer.js"></script>
+</body>
+</html>

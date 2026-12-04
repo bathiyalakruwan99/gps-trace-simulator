@@ -1,0 +1,4 @@
+{
+  "exit_code": 2,
+  "stderr": "gps_sim: Location 'A' lat must be in [-90, 90]\n"
+}

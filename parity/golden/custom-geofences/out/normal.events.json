@@ -1,0 +1,36 @@
+{
+  "config_hash": "d4754cea90785c917e2106fbde4f2df7b7f099c1032f0f9acb2e53f1f0c98c1c",
+  "events": [
+    {
+      "distance_m": 222.6,
+      "fence_id": "DEPOT",
+      "lat": 0.0,
+      "lon": 0.002998,
+      "seq": 8,
+      "timestamp": "2026-01-01T00:00:40Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 277.4,
+      "fence_id": "DEPOT",
+      "lat": 0.0,
+      "lon": 0.007494,
+      "seq": 20,
+      "timestamp": "2026-01-01T00:01:40Z",
+      "type": "exit",
+      "vehicle_id": "VAN-1"
+    }
+  ],
+  "fences": [
+    {
+      "center": [
+        0,
+        0.005
+      ],
+      "id": "DEPOT",
+      "radius_m": 250
+    }
+  ],
+  "scenario": "normal"
+}

@@ -1,0 +1,92 @@
+{
+  "config_hash": "577baca66ec9dd3a1d8ad70623ef0d6e3b28be360bd6e734e895d82e18154748",
+  "events": [
+    {
+      "distance_m": 0.0,
+      "fence_id": "A",
+      "lat": 0,
+      "lon": 0,
+      "reason": "initial_inside",
+      "seq": 0,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 125.0,
+      "fence_id": "A",
+      "lat": 0.000795,
+      "lon": 0.000795,
+      "seq": 3,
+      "timestamp": "2026-01-01T00:00:15Z",
+      "type": "exit",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 72.5,
+      "fence_id": "C",
+      "lat": 0.009539,
+      "lon": 0.009539,
+      "seq": 36,
+      "timestamp": "2026-01-01T00:03:00Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 125.0,
+      "fence_id": "C",
+      "lat": 0.01,
+      "lon": 0.011124,
+      "seq": 41,
+      "timestamp": "2026-01-01T00:03:23.704Z",
+      "type": "exit",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 70.3,
+      "fence_id": "D",
+      "lat": 0.01,
+      "lon": 0.019368,
+      "open": true,
+      "seq": 63,
+      "timestamp": "2026-01-01T00:05:13.704Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    }
+  ],
+  "fences": [
+    {
+      "center": [
+        0,
+        0
+      ],
+      "id": "A",
+      "radius_m": 100
+    },
+    {
+      "center": [
+        0,
+        0.01
+      ],
+      "id": "B",
+      "radius_m": 100
+    },
+    {
+      "center": [
+        0.01,
+        0.01
+      ],
+      "id": "C",
+      "radius_m": 100
+    },
+    {
+      "center": [
+        0.01,
+        0.02
+      ],
+      "id": "D",
+      "radius_m": 100
+    }
+  ],
+  "scenario": "skipped"
+}

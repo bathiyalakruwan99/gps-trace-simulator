@@ -1,0 +1,25 @@
+{
+  "note": "Each case runs `generate <args> --out <dir>`. stderr_match: exact = byte-identical; prefix = the TS stderr must start with stderr_prefix (path separator and Python's JSON parser wording are not portable).",
+  "cases": [
+    {"id": "normal", "args": ["generate", "samples/scenarios.json", "--scenario", "normal"], "stderr_match": "exact"},
+    {"id": "skipped", "args": ["generate", "samples/scenarios.json", "--scenario", "skipped"], "stderr_match": "exact"},
+    {"id": "repeated", "args": ["generate", "samples/scenarios.json", "--scenario", "repeated"], "stderr_match": "exact"},
+    {"id": "out-of-order", "args": ["generate", "samples/scenarios.json", "--scenario", "out-of-order"], "stderr_match": "exact"},
+    {"id": "return", "args": ["generate", "samples/scenarios.json", "--scenario", "return"], "stderr_match": "exact"},
+    {"id": "stationary", "args": ["generate", "samples/scenarios.json", "--scenario", "stationary"], "stderr_match": "exact"},
+    {"id": "deviation", "args": ["generate", "samples/scenarios.json", "--scenario", "deviation"], "stderr_match": "exact"},
+    {"id": "two-vans", "args": ["generate", "samples/scenarios.json", "--scenario", "two-vans"], "stderr_match": "exact"},
+    {"id": "two-vans-van2-only", "args": ["generate", "samples/scenarios.json", "--scenario", "two-vans", "--vehicle", "VAN-2"], "stderr_match": "exact"},
+    {"id": "fault-duplicate", "args": ["generate", "samples/scenarios.json", "--scenario", "normal", "--fault", "duplicate_timestamps"], "stderr_match": "exact"},
+    {"id": "fault-out-of-order", "args": ["generate", "samples/scenarios.json", "--scenario", "normal", "--fault", "out_of_order_timestamps"], "stderr_match": "exact"},
+    {"id": "fault-drop", "args": ["generate", "samples/scenarios.json", "--scenario", "normal", "--fault", "drop_points"], "stderr_match": "exact"},
+    {"id": "fault-chain", "args": ["generate", "samples/scenarios.json", "--scenario", "repeated", "--fault", "drop_points", "--fault", "duplicate_timestamps", "--fault", "out_of_order_timestamps"], "stderr_match": "exact"},
+    {"id": "custom-geofences", "args": ["generate", "parity/configs/custom-geofences.json", "--scenario", "normal"], "stderr_match": "exact"},
+    {"id": "err-unknown-scenario", "args": ["generate", "samples/scenarios.json", "--scenario", "nope"], "stderr_match": "exact"},
+    {"id": "err-unknown-vehicle", "args": ["generate", "samples/scenarios.json", "--scenario", "normal", "--vehicle", "VAN-9"], "stderr_match": "exact"},
+    {"id": "err-invalid-json", "args": ["generate", "parity/configs/invalid-json.json", "--scenario", "normal"], "stderr_match": "prefix", "stderr_prefix": "gps_sim: Invalid JSON in "},
+    {"id": "err-bad-speed", "args": ["generate", "parity/configs/bad-speed.json", "--scenario", "normal"], "stderr_match": "exact"},
+    {"id": "err-unknown-waypoint", "args": ["generate", "parity/configs/unknown-waypoint.json", "--scenario", "normal"], "stderr_match": "exact"},
+    {"id": "err-bad-lat", "args": ["generate", "parity/configs/bad-lat.json", "--scenario", "normal"], "stderr_match": "exact"}
+  ]
+}
