@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GPS Path Maker</title>
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="tool-nav" aria-label="GPS tools">
+    <a href="/">Home</a>
+    <a href="/tools/path-visualizer/">Path Visualizer</a>
+    <a href="/tools/live-manual-simulator/">Live Manual Simulator</a>
+</nav>
+<h1>GPS Path Maker</h1>
+<main class="layout">
+    <aside class="sidebar">
+        <section>
+            <h2>Draw a route</h2>
+            <p>Click the map or drag the vehicle marker to add a point. You can also enter coordinates below.</p>
+            <div class="fields">
+                <label>Latitude <input id="lat" type="number" min="-90" max="90" step="any" value="37.77"></label>
+                <label>Longitude <input id="lon" type="number" min="-180" max="180" step="any" value="-122.43"></label>
+            </div>
+            <div class="actions">
+                <button id="add">Add point</button><button id="undo" disabled>Undo</button><button id="clear" disabled>Clear path</button>
+                <button id="fit" disabled>Fit path</button>
+            </div>
+            <output id="route-info" aria-live="polite">0 points</output>
+        </section>
+        <section>
+            <h2>Trace settings</h2>
+            <label>Device ID <input id="device" type="text" value="DEMO-VEHICLE"></label>
+            <div class="fields">
+                <label>Speed (km/h) <input id="speed" type="number" min="0" step="any" value="45"></label>
+                <label>Interval (ms) <input id="interval" type="number" min="1" max="2147483647" step="1" value="1000"></label>
+            </div>
+            <div class="actions"><button id="export" disabled>Export route JSON</button></div>
+        </section>
+        <section>
+            <h2>Send GPS data</h2>
+            <label>Endpoint URL <input id="endpoint" type="text" inputmode="url" value="http://localhost:8787/api/gps"></label>
+            <label>Bearer token (optional) <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+            <label class="checkbox"><input id="auto" type="checkbox"> Send each point as it is added</label>
+            <div class="actions">
+                <button id="send-point">Send current point</button><button id="test">Test endpoint</button>
+                <button id="replay" disabled>Send route at interval</button><button id="batch" disabled>Send route as batch</button>
+                <button id="stop" disabled>Stop replay</button>
+            </div>
+            <output id="send-status" role="status">Ready.</output>
+        </section>
+        <section>
+            <h2>Debug console</h2>
+            <div class="actions"><button id="clear-log">Clear log</button></div>
+            <pre id="debug" class="debug"></pre>
+        </section>
+    </aside>
+    <div id="map" aria-label="Route drawing map"></div>
+</main>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script src="path-maker.js"></script>
+</body>
+</html>

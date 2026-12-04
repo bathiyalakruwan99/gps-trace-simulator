@@ -1,6 +1,7 @@
 """Record the current Python CLI's output as golden files for the TypeScript port.
 
-Run from the repo root with the Python package still present:
+Historical: the Python package was retired after the TypeScript port matched every case. To re-run this
+script, check out tag `v1-python` (commit d49fa37), then from the repo root:
     python -B parity/generate_golden.py
 
 For every case in parity/cases.json it runs `python -m gps_sim generate ...` and stores, under

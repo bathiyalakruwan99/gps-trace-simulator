@@ -1,0 +1,136 @@
+{
+  "devices": [
+    {
+      "deviceId": "MANUAL-TRUCK-001",
+      "coordinates": [
+        {
+          "lat": 37.77,
+          "lng": -122.43,
+          "duration": 2000,
+          "speed": 35,
+          "name": "Waypoint 1"
+        },
+        {
+          "lat": 37.771,
+          "lng": -122.429,
+          "duration": 2000,
+          "speed": 42,
+          "name": "Waypoint 2"
+        },
+        {
+          "lat": 37.772,
+          "lng": -122.428,
+          "duration": 2500,
+          "speed": 30,
+          "name": "Waypoint 3"
+        },
+        {
+          "lat": 37.773,
+          "lng": -122.427,
+          "duration": 3000,
+          "speed": 38,
+          "name": "Waypoint 4"
+        },
+        {
+          "lat": 37.774,
+          "lng": -122.426,
+          "duration": 2500,
+          "speed": 33,
+          "name": "Waypoint 5"
+        }
+      ]
+    },
+    {
+      "deviceId": "MANUAL-VAN-002",
+      "coordinates": [
+        {
+          "lat": 37.776,
+          "lng": -122.424,
+          "duration": 2500,
+          "speed": 28,
+          "name": "Waypoint 1"
+        },
+        {
+          "lat": 37.777,
+          "lng": -122.423,
+          "duration": 2000,
+          "speed": 30,
+          "name": "Waypoint 2"
+        },
+        {
+          "lat": 37.778,
+          "lng": -122.422,
+          "duration": 3000,
+          "speed": 36,
+          "name": "Waypoint 3"
+        },
+        {
+          "lat": 37.779,
+          "lng": -122.421,
+          "duration": 2200,
+          "speed": 34,
+          "name": "Waypoint 4"
+        },
+        {
+          "lat": 37.78,
+          "lng": -122.42,
+          "duration": 2700,
+          "speed": 24,
+          "name": "Waypoint 5"
+        }
+      ]
+    },
+    {
+      "deviceId": "MANUAL-CAR-003",
+      "coordinates": [
+        {
+          "lat": 37.782,
+          "lng": -122.418,
+          "duration": 2300,
+          "speed": 30,
+          "name": "Waypoint 1"
+        },
+        {
+          "lat": 37.783,
+          "lng": -122.417,
+          "duration": 2500,
+          "speed": 34,
+          "name": "Waypoint 2"
+        },
+        {
+          "lat": 37.784,
+          "lng": -122.416,
+          "duration": 2000,
+          "speed": 40,
+          "name": "Waypoint 3"
+        },
+        {
+          "lat": 37.785,
+          "lng": -122.415,
+          "duration": 2200,
+          "speed": 37,
+          "name": "Waypoint 4"
+        },
+        {
+          "lat": 37.786,
+          "lng": -122.414,
+          "duration": 3200,
+          "speed": 45,
+          "name": "Waypoint 5"
+        }
+      ]
+    }
+  ],
+  "geofenceRadiiMeters": [
+    100,
+    200
+  ],
+  "geofences": [
+    {
+      "id": "DEMO-ZONE",
+      "name": "Demo zone",
+      "lat": 37.772,
+      "lng": -122.428
+    }
+  ]
+}

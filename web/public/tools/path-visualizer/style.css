@@ -1,0 +1,41 @@
+.tool-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0.55rem 1rem;
+    background: #17283e;
+    font: 600 0.875rem system-ui, sans-serif;
+}
+.tool-nav a { color: #fff; text-underline-offset: 3px; }
+.tool-nav a:hover { color: #baddff; }
+
+* { box-sizing: border-box; }
+body { margin: 0; color: #182d43; background: #f1f5f9; font: 1rem/1.45 system-ui, sans-serif; }
+h1 { margin: 0; padding: 0.7rem 1rem; font-size: 1.5rem; }
+h2 { font-size: 1rem; margin: 0 0 0.6rem; }
+.layout { display: grid; grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr); height: calc(100dvh - 92px); }
+.sidebar { overflow: auto; padding: 0 1rem 1rem; }
+section { padding: 0.8rem; margin-bottom: 0.65rem; border: 1px solid #d8e2ed; border-radius: 0.55rem; background: white; }
+label { display: block; font-weight: 600; }
+input:not([type="checkbox"]), textarea { max-width: 100%; font: inherit; }
+input:not([type="checkbox"]):not([type="file"]), textarea { padding: 0.35rem; border: 1px solid #aab9c8; border-radius: 0.3rem; }
+textarea { display: block; width: 100%; resize: vertical; }
+button { padding: 0.35rem 0.6rem; color: #14395d; background: #eef5fc; border: 1px solid #aac3db; border-radius: 0.35rem; font: inherit; cursor: pointer; }
+button:enabled:hover { background: #d5e8fa; }
+button:disabled { opacity: 0.55; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; align-items: center; }
+#map { background: #dae6ee; min-height: 23rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.5rem 0 0; }
+.debug { max-height: 11rem; overflow: auto; padding: 0.5rem; background: #14263b; color: #f1f6fb; }
+@media (max-width: 720px) {
+    .layout { display: flex; flex-direction: column-reverse; height: auto; }
+    #map { min-height: 45vh; }
+    .sidebar { padding-top: 0.8rem; }
+}
+
+#drop-zone { border: 2px dashed #8aa7c0; padding: 0.8rem; border-radius: 0.4rem; cursor: pointer; }
+#drop-zone.drag-over { background: #d5e8fa; }
+#trace-file { margin: 0.45rem 0; }
+#vehicles { margin-bottom: 0; padding-left: 1.25rem; overflow-wrap: anywhere; }
+#vehicles li::marker { color: var(--vehicle-color); }
+#jump { width: 6rem; }

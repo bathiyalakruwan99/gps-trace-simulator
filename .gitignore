@@ -9,3 +9,6 @@ reports/
 .env
 *.log
 out/
+!parity/golden/*/out/
+node_modules/
+dist/

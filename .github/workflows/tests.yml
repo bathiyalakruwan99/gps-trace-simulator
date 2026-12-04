@@ -12,19 +12,24 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-node@v7
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -q
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Unit tests and golden parity (20 cases recorded from the Python v1)
+        run: npm test
+      - run: npm run test:receiver
+      - run: npm run web:install
+      - run: npm run web:build
       - name: Same config gives byte-identical output
         run: |
-          python -m gps_sim generate samples/scenarios.json --scenario normal --out out/a
-          python -m gps_sim generate samples/scenarios.json --scenario normal --out out/b
+          npm run sim -- generate samples/scenarios.json --scenario normal --out out/a
+          npm run sim -- generate samples/scenarios.json --scenario normal --out out/b
           diff -r out/a out/b

@@ -1,0 +1,112 @@
+{
+  "config_hash": "577baca66ec9dd3a1d8ad70623ef0d6e3b28be360bd6e734e895d82e18154748",
+  "events": [
+    {
+      "distance_m": 0.0,
+      "fence_id": "A",
+      "lat": 0,
+      "lon": 0,
+      "reason": "initial_inside",
+      "seq": 0,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 125.0,
+      "fence_id": "A",
+      "lat": 0.0,
+      "lon": 0.001124,
+      "seq": 3,
+      "timestamp": "2026-01-01T00:00:15Z",
+      "type": "exit",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 70.3,
+      "fence_id": "B",
+      "lat": 0.0,
+      "lon": 0.009368,
+      "seq": 25,
+      "timestamp": "2026-01-01T00:02:05Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 125.0,
+      "fence_id": "B",
+      "lat": 0.001124,
+      "lon": 0.01,
+      "seq": 30,
+      "timestamp": "2026-01-01T00:02:28.434Z",
+      "type": "exit",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 70.3,
+      "fence_id": "C",
+      "lat": 0.009368,
+      "lon": 0.01,
+      "seq": 52,
+      "timestamp": "2026-01-01T00:04:18.434Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 125.0,
+      "fence_id": "C",
+      "lat": 0.009205,
+      "lon": 0.009205,
+      "seq": 57,
+      "timestamp": "2026-01-01T00:04:41.868Z",
+      "type": "exit",
+      "vehicle_id": "VAN-1"
+    },
+    {
+      "distance_m": 72.5,
+      "fence_id": "A",
+      "lat": 0.000461,
+      "lon": 0.000461,
+      "open": true,
+      "seq": 90,
+      "timestamp": "2026-01-01T00:07:26.868Z",
+      "type": "enter",
+      "vehicle_id": "VAN-1"
+    }
+  ],
+  "fences": [
+    {
+      "center": [
+        0,
+        0
+      ],
+      "id": "A",
+      "radius_m": 100
+    },
+    {
+      "center": [
+        0,
+        0.01
+      ],
+      "id": "B",
+      "radius_m": 100
+    },
+    {
+      "center": [
+        0.01,
+        0.01
+      ],
+      "id": "C",
+      "radius_m": 100
+    },
+    {
+      "center": [
+        0.01,
+        0.02
+      ],
+      "id": "D",
+      "radius_m": 100
+    }
+  ],
+  "scenario": "return"
+}

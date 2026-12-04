@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Live Manual Simulator</title>
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="tool-nav" aria-label="GPS tools">
+    <a href="/">Home</a>
+    <a href="/tools/path-visualizer/">Path Visualizer</a>
+    <a href="/tools/path-maker/">Path Maker</a>
+</nav>
+    <header>
+        <h1>🕹️ GPS Live Manual Simulator</h1>
+        <div class="header-subtitle">Manual drag control, off-route replay, rejoin simulation, and final actual-path export</div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <section class="card">
+                <h3>📊 System Status</h3>
+                <div class="status-grid">
+                    <div>Map: <span id="map-status" class="status status-bad">❌ Not Ready</span></div>
+                    <div>Token: <span id="token-status" class="status status-good">Optional</span></div>
+                    <div>Data: <span id="data-status" class="status status-bad">❌ No Data</span></div>
+                    <div>Simulation: <span id="sim-status" class="status status-bad">❌ Stopped</span></div>
+                    <div>Manual: <span id="manual-status" class="status status-warn">⏳ Idle</span></div>
+                    <div>API: <span id="api-status" class="status status-warn">0 calls / 0 errors</span></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>🔐 Authentication</h3>
+                <label for="tokenInput">Bearer Token</label>
+                <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Optional">
+                <div class="button-row">
+                    <button id="setTokenBtn" class="btn btn-primary">Apply Token</button>
+                    <button id="inspectTokenBtn" class="btn btn-secondary">Inspect</button>
+                </div>
+                <label class="checkbox-line">
+                    <input type="checkbox" id="localOnlyMode" checked>
+                    <span>Local mode only (skip API send)</span>
+                </label>
+            </section>
+
+            <section class="card">
+                <h3>🌍 Endpoint</h3>
+                <label for="endpointUrl">Endpoint URL</label>
+                <input id="endpointUrl" type="text" inputmode="url" value="http://localhost:8787/api/gps">
+            </section>
+
+            <section class="card">
+                <h3>📁 Device Data</h3>
+                <div class="button-row">
+                    <button id="loadSampleBtn" class="btn btn-success">Load Sample</button>
+                    <input id="fileInput" type="file" accept=".json" hidden>
+                    <button id="uploadBtn" class="btn btn-secondary">Upload JSON</button>
+                </div>
+                <label for="jsonInput">Or paste JSON</label>
+                <textarea id="jsonInput" rows="4" placeholder='{"devices":[...]} or [...]'></textarea>
+                <button id="parseBtn" class="btn btn-secondary">Parse Data</button>
+                <div id="dataInfo" class="info-box hidden"></div>
+            </section>
+
+            <section class="card hidden" id="simulationCard">
+                <h3>🎮 Simulation</h3>
+                <label for="playbackSpeed">Playback Speed</label>
+                <input id="playbackSpeed" type="number" min="0.1" step="0.1" value="1">
+                <div class="button-row">
+                    <button id="startBtn" class="btn btn-success">Start</button>
+                    <button id="pauseBtn" class="btn btn-warning hidden">Pause</button>
+                    <button id="resumeBtn" class="btn btn-success hidden">Resume</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+                </div>
+                <div class="mini-stats">
+                    <div>Active: <span id="activeCount">0</span></div>
+                    <div>Completed: <span id="completedCount">0</span></div>
+                    <div>Points Sent: <span id="pointsSentCount">0</span></div>
+                </div>
+            </section>
+
+            <section class="card hidden" id="visualCard">
+                <h3>👁️ Visualization</h3>
+                <div class="help-text">Select which devices are visible on map during live run (others continue silently).</div>
+                <div class="button-row">
+                    <button id="selectAllVisualBtn" class="btn btn-small">Select All</button>
+                    <button id="clearVisualSelectionBtn" class="btn btn-small">Clear</button>
+                </div>
+                <div id="visualDeviceList" class="device-checklist"></div>
+            </section>
+
+            <section class="card hidden" id="manualCard">
+                <h3>🖐️ Manual Control</h3>
+                <div class="help-text">Selected devices pause and become draggable. Unselected devices continue as-is.</div>
+                <div class="button-row">
+                    <button id="selectAllManualBtn" class="btn btn-small">Select All</button>
+                    <button id="clearManualSelectionBtn" class="btn btn-small">Clear</button>
+                </div>
+                <div id="manualDeviceList" class="device-checklist"></div>
+                <label for="manualPolicySelect">Off-route continue policy</label>
+                <select id="manualPolicySelect">
+                    <option value="on-route">On-route (nearest planned point, forward)</option>
+                    <option value="rejoin">Rejoin (undo excursion, return to drag start)</option>
+                    <option value="nearest-geofence">Nearest geofence</option>
+                </select>
+                <div class="button-row">
+                    <button id="takeManualBtn" class="btn btn-warning">Take Manual Control</button>
+                    <button id="continueManualBtn" class="btn btn-success hidden">Continue</button>
+                    <button id="cancelManualBtn" class="btn btn-secondary hidden">Cancel</button>
+                </div>
+            </section>
+
+            <section class="card hidden" id="geofenceCard">
+                <h3>🎯 Geofence Tracking</h3>
+                <div id="geofenceSummary" class="help-text">No geofences loaded.</div>
+                <div class="help-text">Click "Add Geofence", then click anywhere on the map to drop a geofence there — it uses the radii above and is immediately usable by tracking and the "Nearest geofence" off-route policy.</div>
+                <button id="addGeofenceBtn" class="btn btn-small">🎯 Add Geofence</button>
+                <div id="geofenceList" class="geofence-list"></div>
+                <label for="reportVehicleSelect">Vehicle report download</label>
+                <select id="reportVehicleSelect">
+                    <option value="">Select vehicle</option>
+                </select>
+                <div class="button-row">
+                    <button id="downloadVehicleGeofenceBtn" class="btn btn-secondary">Vehicle CSV</button>
+                    <button id="downloadCombinedGeofenceBtn" class="btn btn-secondary">Combined CSV</button>
+                </div>
+            </section>
+
+            <section class="card hidden" id="progressCard">
+                <h3>📈 Live Progress</h3>
+                <div class="help-text">Each vehicle below can be held or stopped independently — the rest keep running. Expand "Crossing Log" to see exactly when it entered/exited each geofence.</div>
+                <div class="progress-summary" id="progressSummary">Load data to view progress.</div>
+                <div class="overall-progress-track">
+                    <div class="overall-progress-fill" id="overallProgressBar"></div>
+                </div>
+                <div class="overall-progress-text" id="overallProgressText">0.0%</div>
+                <div class="help-text" id="etaInfo">Estimated remaining time: --</div>
+                <div class="device-progress-list" id="deviceProgressList"></div>
+            </section>
+
+            <section class="card hidden" id="exportCard">
+                <h3>📤 Export</h3>
+                <label class="checkbox-line">
+                    <input type="checkbox" id="includeGeofencesInExport" checked>
+                    <span>Include geofences in Actual Path JSON</span>
+                </label>
+                <div class="button-row">
+                    <button id="exportJsonBtn" class="btn btn-primary">Export Actual Path JSON</button>
+                    <button id="exportPngBtn" class="btn btn-primary">Export Map PNG</button>
+                </div>
+                <div class="help-text" id="exportHint">Exports include planned/manual/rejoin movement metadata.</div>
+            </section>
+
+            <section class="card">
+                <h3>📋 Debug Log</h3>
+                <div class="button-row">
+                    <button id="clearLogBtn" class="btn btn-small">Clear</button>
+                    <button id="downloadLogBtn" class="btn btn-small">Export</button>
+                </div>
+                <div id="debugLog" class="debug-log"></div>
+            </section>
+        </aside>
+
+        <main class="map-shell">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <button id="fitBtn" class="btn btn-small">Fit All</button>
+                <button id="togglePlannedBtn" class="btn btn-small">Hide Planned</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../vendor/leaflet/leaflet.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/simulation.js"></script>
+    <script src="js/manual-control.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

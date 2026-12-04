@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f5ef; color: #182c29; font-family: Inter, "Segoe UI", sans-serif; }
+.toolkit-nav { display: flex; align-items: center; gap: clamp(16px, 4vw, 64px); padding: 12px 4vw; background: #183e39; color: #f5fbf4; flex-wrap: wrap; }
+.toolkit-nav a, .tool-card { text-decoration: none; color: inherit; }
+.toolkit-brand { font-weight: 750; letter-spacing: -.035em; display: flex; align-items: center; gap: 10px; }
+.toolkit-brand span { color: #b8df94; font-size: 28px; }
+.toolkit-nav nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.toolkit-nav nav a { padding: 8px 12px; font-size: .9rem; border-radius: 4px; }
+.toolkit-nav nav a:hover, .toolkit-nav nav a[aria-current] { background: #355951; }
+.map-switch { margin-left: auto; font-size: .85rem; cursor: pointer; }
+.home-page { max-width: 1160px; margin: auto; padding: clamp(40px, 8vw, 94px) 5vw; }
+.home-page h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.03; letter-spacing: -.06em; margin: 0; }
+.intro { color: #50655e; margin: 16px 0 42px; font-size: 1.1rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; }
+.tool-card { grid-column: span 2; position: relative; background: #fff; border: 1px solid #c9d6cb; border-radius: 8px; padding: 24px 36px 24px 22px; }
+.tool-card:nth-child(-n+2) { grid-column: span 3; background: #e3eddb; min-height: 155px; }
+.tool-card h2 { margin: 0 0 12px; font-size: 1.25rem; letter-spacing: -.03em; }
+.tool-card p { margin: 0; color: #435850; line-height: 1.5; }
+.tool-card span { position: absolute; right: 14px; top: 20px; }
+.tool-card:hover { border-color: #598267; }
+.coordinate-tile { background: #edf2eb; border: 1px solid #ccd8cd; padding: 7px; color: #52675c; font: 11px monospace; }
+:is(.fleet-page,.builder-page) .top-header { background: #e2eddf; color: #153d33; box-shadow: none; }
+@media (max-width: 700px) {
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool-card, .tool-card:nth-child(-n+2) { grid-column: auto; min-height: auto; }
+  .toolkit-nav { gap: 8px; }
+  .toolkit-nav nav { order: 1; width: 100%; }
+}
