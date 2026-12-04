@@ -1,0 +1,4 @@
+{
+  "exit_code": 2,
+  "stderr": "gps_sim: Vehicle 'VAN-1' speed_kmh must be positive\n"
+}
